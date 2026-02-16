@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Gestor de Gastos</h1>
+        
+        <!-- Resumen -->
+        <div class="summary">
+            <div class="summary-item">
+                <span class="label">Total Gastado</span>
+                <span class="amount total" id="totalAmount">€0.00</span>
+            </div>
+        </div>
+        
+        <!-- Formulario -->
+        <div class="form-section">
+            <h2>Agregar Gasto</h2>
+            <form id="expenseForm">
+                <input 
+                    type="text" 
+                    id="description" 
+                    placeholder="Descripción (ej: Café)" 
+                    required
+                >
+                
+                <input 
+                    type="number" 
+                    id="amount" 
+                    placeholder="Monto (€)" 
+                    step="0.01" 
+                    min="0.01"
+                    required
+                >
+                
+                <select id="category" required>
+                    <option value="">Selecciona categoría</option>
+                    <option value="comida">🍔 Comida</option>
+                    <option value="transporte">🚗 Transporte</option>
+                    <option value="entretenimiento">🎮 Entretenimiento</option>
+                    <option value="salud">💊 Salud</option>
+                    <option value="otros">📦 Otros</option>
+                </select>
+                
+                <button type="submit">Agregar Gasto</button>
+            </form>
+        </div>
+        
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="todas">Todas</button>
+            <button class="filter-btn" data-filter="comida">Comida</button>
+            <button class="filter-btn" data-filter="transporte">Transporte</button>
+            <button class="filter-btn" data-filter="entretenimiento">Entretenimiento</button>
+            <button class="filter-btn" data-filter="salud">Salud</button>
+            <button class="filter-btn" data-filter="otros">Otros</button>
+        </div>
+        
+        <!-- Lista de gastos -->
+        <div class="expenses-section">
+            <div class="expenses-header">
+                <h2>Mis Gastos</h2>
+                <button id="clearAll" class="clear-btn">Limpiar Todo</button>
+            </div>
+            <ul id="expensesList" class="expenses-list"></ul>
+            <p id="emptyMessage" class="empty-message">No hay gastos registrados</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
